@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be My Valentine? 💘</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(#ffdee9, #b5fffc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive;
+    } 
+
+    @keyframes happyBounce {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.15); }
+  60%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+#yes.bounce {
+  animation: happyBounce 0.6s ease;
+}
+
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 360px;
+      text-align: center;
+      position: relative;
+      
+    }
+
+    .gif-container {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 20px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.25);
+    }
+
+    .gif-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    h2 {
+      color: #ff4d6d;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 90px;
+      margin-top: 10px;
+    }
+
+   button {
+  padding: 10px 18px;
+  border-radius: 20px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  position: absolute;
+
+  /* 🔒 lock size */
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+
+    #yes {
+      left: 20px;
+      bottom: 20px;
+      background: #ff4d6d;
+      color: white;
+      z-index: 10;
+    }
+
+    #no {
+  position: absolute;
+  left: 240px;
+  top: 30px;
+  width: 64px;
+  height: 36px;
+
+  background: #ddd;
+  color: #333;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+
+  z-index: 1;
+  transition: none;
+    }
+
+    #no:hover {
+      opacity: 0.85;
+
+      .music-hint {
+  font-family: 'Dancing Script', cursive;
+  font-size: 16px;
+  color: #ff4d6d;
+  opacity: 0.75;
+  margin-top: 14px;
+  animation: hintPulse 1.8s infinite;
+}
+
+/* subtle breathing animation */
+@keyframes hintPulse {
+  0%   { opacity: 0.4; }
+  50%  { opacity: 0.85; }
+  100% { opacity: 0.4; }
+}
+
+    }
+  </style>
+</head>
+
+<body>
+<audio id="bgMusic" src="sorry.mp3" loop preload="auto"></audio>
+
+  <div class="card">
+    <!-- 🎵 Music Player (hidden) -->
+<iframe
+  id="musicPlayer"
+  width="0"
+  height="0"
+  src=""
+  frameborder="0"
+  allow="autoplay; encrypted-media"
+  allowfullscreen
+  style="display:none;">
+</iframe>
+<p class="music-hint">Tap anywhere to feel the music 💕</p>
+
+
+
+
+    <!-- 💖 GIF -->
+    <div class="gif-container">
+      <video autoplay loop muted playsinline>
+        <source src="Anime_Girl_With_Roses_GIF.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <h2>Will you be my Valentine? 💖</h2>
+
+    <div class="buttons">
+<button id="yes" onclick="goToLetter()">Yes, of course my sunshine ☀️</button>
+      <button id="no" onmouseenter="moveNo()">No</button>
+    </div>
+
+  </div>
+
+  <script>
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const container = document.querySelector(".buttons");
+
+      const maxX = container.clientWidth - noBtn.offsetWidth;
+      const maxY = container.clientHeight - noBtn.offsetHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      document.addEventListener("click", () => {
+  const music = document.getElementById("bgMusic");
+  music.volume = 0.6;   // soft romantic volume
+  music.play();
+}, { once: true });
+
+
+    }
+
+    function goToLetter() {
+  const yesBtn = document.getElementById("yes");
+
+  yesBtn.classList.add("bounce");
+
+  setTimeout(() => {
+    window.location.href = "letter.html";
+  }, 650); // wait for bounce to finish
+}
+  </script>
+<script>
+  window.addEventListener("click", () => {
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.5;
+    music.play();
+  }, { once: true });
+</script>
+<audio id="bgMusic" loop>
+  <source src="sorry.mp3" type="audio/mpeg">
+</audio>
+<script>
+  const music = document.getElementById("bgMusic");
+
+  // restore time if available
+  const savedTime = localStorage.getItem("musicTime");
+  if (savedTime) {
+    music.currentTime = parseFloat(savedTime);
+  }
+
+  // try autoplay
+  document.addEventListener("click", () => {
+    if (music.paused) {
+      music.play().catch(() => {});
+    }
+  }, { once: true });
+
+  // save time continuously
+  setInterval(() => {
+    if (!music.paused) {
+      localStorage.setItem("musicTime", music.currentTime);
+    }
+  }, 1000);
+</script>
+</body>
+</html>
